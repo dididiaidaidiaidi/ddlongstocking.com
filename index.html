@@ -253,8 +253,8 @@ const P=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const total=P.reduce((n,p)=>n+p[2].length,0);
-document.getElementById('work').innerHTML=`<p class="note">영상 ${total}편. 누르면 유튜브에서 열려요.</p>`+P.map((p,i)=>`
-<div class="prj"><div class="head"><div><span class="n">${String(i+1).padStart(2,'0')}</span>${esc(p[0])}</div><div>영상 ${p[2].length}편</div><div></div></div>
+document.getElementById('work').innerHTML=`<p class="note">누르면 유튜브에서 열려요.</p>`+P.map((p,i)=>`
+<div class="prj"><div class="head"><div><span class="n">${String(i+1).padStart(2,'0')}</span>${esc(p[0])}</div><div></div><div></div></div>
 <div class="grid">${p[2].map(v=>`<a class="v" href="https://www.youtube.com/watch?v=${esc(v[0])}" target="_blank" rel="noopener"><div class="th" style="--h:${p[1]}"><span class="nm">${esc(p[0])}</span><img alt="" loading="lazy" src="https://i.ytimg.com/vi/${esc(v[0])}/hqdefault.jpg">${v[2]?`<span class="du">${esc(v[2])}</span>`:''}</div><p>${esc(v[1])}</p></a>`).join('')}</div></div>`).join('');
 for(const im of document.querySelectorAll('.th img')){const kill=()=>im.remove();im.addEventListener('error',kill);if(im.complete&&!im.naturalWidth)kill();}
 const av=document.querySelector('.ic.av svg'),face=document.querySelector('.face');
